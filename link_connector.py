@@ -37,7 +37,9 @@ class LinkConnector(phantom.BaseConnector):
         try:
             message = str(value)
         except Exception as e:
-            self.debug_print(f"Exception occurred while converting message into string. Exception: {e}")
+            self.debug_print(
+                f"Exception occurred while converting message into string. Exception: {e}"
+            )
             pass
         if is_debug and not self.print_debug:
             return
@@ -72,14 +74,23 @@ class LinkConnector(phantom.BaseConnector):
                 "&include_expensive"
             )
             self.__print(query_url, is_debug=True)
-            response = phantom.requests.get(query_url, headers=self._get_headers(), verify=False, timeout=30)
+            response = phantom.requests.get(
+                query_url, headers=self._get_headers(), verify=False, timeout=30
+            )
             self.__print(response.status_code, is_debug=True)
             action_id = json.loads(response.text)["data"][0]["id"]
-            results_url = f"{self._get_base_url()}/rest/action_run/{action_id}/app_runs?include_expensive"
+            results_url = (
+                f"{self._get_base_url()}/rest/action_run/{action_id}/app_runs?include_expensive"
+            )
             self.__print(results_url, is_debug=True)
-            response = phantom.requests.get(results_url, headers=self._get_headers(), verify=False, timeout=30)
+            response = phantom.requests.get(
+                results_url, headers=self._get_headers(), verify=False, timeout=30
+            )
             self.__print(response.status_code, is_debug=True)
-            self.__print(json.loads(response.text)["data"][0]["result_data"][0]["data"][0]["linkset"], is_debug=True)
+            self.__print(
+                json.loads(response.text)["data"][0]["result_data"][0]["data"][0]["linkset"],
+                is_debug=True,
+            )
             links = json.loads(response.text)["data"][0]["result_data"][0]["data"][0]["linkset"]
             for link in links:
                 current_links.append(link)
@@ -111,7 +122,11 @@ class LinkConnector(phantom.BaseConnector):
         except (KeyError, TypeError, ValueError):
             return False
 
-        return bool(link.get("descriptor") and parsed_url.scheme.lower() in {"http", "https"} and parsed_url.netloc)
+        return bool(
+            link.get("descriptor")
+            and parsed_url.scheme.lower() in {"http", "https"}
+            and parsed_url.netloc
+        )
 
     def _handle_add_link(self, param):
         self.debug_print(f"In action handler for: {self.get_action_identifier()}")
@@ -140,9 +155,16 @@ class LinkConnector(phantom.BaseConnector):
         for link_set in all_links:
             self.__print(link_set, is_debug=True)
             try:
-                if "descriptor" in link_set and "url" in link_set and link_set["descriptor"] and link_set["url"]:
+                if (
+                    "descriptor" in link_set
+                    and "url" in link_set
+                    and link_set["descriptor"]
+                    and link_set["url"]
+                ):
                     if not self._is_valid_link(link_set):
-                        return action_result.set_status(phantom.APP_ERROR, "Link URLs must be absolute HTTP or HTTPS URLs")
+                        return action_result.set_status(
+                            phantom.APP_ERROR, "Link URLs must be absolute HTTP or HTTPS URLs"
+                        )
                     processed_links.append(link_set)
             except:
                 self.__print(f"Missing or null values in link: {link_set}")
@@ -151,7 +173,10 @@ class LinkConnector(phantom.BaseConnector):
                 current_links = self._get_previous_links()
                 new_descriptors = [link["descriptor"] for link in processed_links]
                 for linkset in current_links:
-                    if self._is_valid_link(linkset) and linkset["descriptor"] not in new_descriptors:
+                    if (
+                        self._is_valid_link(linkset)
+                        and linkset["descriptor"] not in new_descriptors
+                    ):
                         processed_links.append(linkset)
             if sorting:
                 processed_links = self._sort_links(processed_links)
@@ -163,7 +188,9 @@ class LinkConnector(phantom.BaseConnector):
         else:
             self.debug_print("Failed to process any links from the input")
             self.__print("Failed to process any links from the input")
-            action_result.set_status(phantom.APP_ERROR, "Failed to process any links from the input")
+            action_result.set_status(
+                phantom.APP_ERROR, "Failed to process any links from the input"
+            )
             return action_result.get_status()
 
     def _get_base_url(self):
@@ -178,7 +205,9 @@ class LinkConnector(phantom.BaseConnector):
         self.__print(f"Attempting http get for {test_url}")
         response = None
         try:
-            response = phantom.requests.get(test_url, headers=self._get_headers(), verify=False, timeout=30)
+            response = phantom.requests.get(
+                test_url, headers=self._get_headers(), verify=False, timeout=30
+            )
             self.__print(response.status_code, is_debug=True)
         except Exception as e:
             self.debug_print(f"Exception occured while rest call. Exception: {e}")
@@ -191,7 +220,9 @@ class LinkConnector(phantom.BaseConnector):
         else:
             self.__print(f"Failed to reach test url: {test_url}\nCheck your hostname config value")
             self.save_progress("Test Connectivity Failed.")
-            return action_result.set_status(phantom.APP_ERROR, f"Failed to reach test url {test_url}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Failed to reach test url {test_url}"
+            )
 
     def handle_action(self, param):
         self.__print("handle_action()", is_debug=True)

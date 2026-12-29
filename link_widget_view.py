@@ -48,7 +48,11 @@ def get_result(provides, result):
         rendered_data = dict(data[0])
         linkset = rendered_data.get("linkset")
         if isinstance(linkset, list):
-            rendered_data["linkset"] = [link for link in linkset if isinstance(link, dict) and _is_safe_rendered_link(link.get("url", ""))]
+            rendered_data["linkset"] = [
+                link
+                for link in linkset
+                if isinstance(link, dict) and _is_safe_rendered_link(link.get("url", ""))
+            ]
         example_result["data"] = rendered_data
 
     return example_result
