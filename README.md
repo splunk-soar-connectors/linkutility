@@ -4,7 +4,7 @@ Publisher: Mhike <br>
 Connector Version: 1.1.4 <br>
 Product Vendor: Mhike <br>
 Product Name: Link <br>
-Minimum Product Version: 4.9.0
+Minimum Product Version: 7.0.0
 
 Generates a widget with clickable links
 
