@@ -48,12 +48,11 @@ class WidgetLinkPolicyTests(unittest.TestCase):
 
         rendered = get_result("add link", _Result(links))["data"]["linkset"]
 
-        self.assertEqual(
-            rendered,
+        assert (rendered) == (
             [
                 {"url": "https://safe.example/path", "descriptor": "safe"},
                 {"url": "HTTP://safe.example/path", "descriptor": "case-safe"},
-            ],
+            ]
         )
 
 
