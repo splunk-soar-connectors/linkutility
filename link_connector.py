@@ -166,7 +166,7 @@ class LinkConnector(phantom.BaseConnector):
                             phantom.APP_ERROR, "Link URLs must be absolute HTTP or HTTPS URLs"
                         )
                     processed_links.append(link_set)
-            except:
+            except BaseException:
                 self.__print(f"Missing or null values in link: {link_set}")
         if processed_links:
             if param.get("append"):
