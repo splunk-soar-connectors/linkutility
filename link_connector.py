@@ -1,4 +1,4 @@
-# File: link_connector.py
+# This source file is link_connector.py.
 #
 # Copyright (c) Mhike, 2022-2026
 #
